@@ -223,9 +223,10 @@ in the MCP Toolbox repository.
 
 ## Included Skills
 
-This plugin ships the following agent skill in [`skills/`](./skills):
+This plugin ships the following agent skills in [`skills/`](./skills):
 
 - **[alloydb-agent-mode-quickstart](./skills/alloydb-agent-mode-quickstart/SKILL.md)** - Provision an AlloyDB agent pool over Private Service Connect, then deploy a data agent or a multi-agent swarm on Vertex AI Agent Engine that queries the pool over MCP, and optionally publish it to Gemini Enterprise.
+- **[alloydb-ai-search](./skills/alloydb-ai-search/SKILL.md)** - Search AlloyDB tables by meaning (semantic search) or by meaning plus keywords (hybrid search with Reciprocal Rank Fusion), including choosing the embedding model and vector size.
 
 For example, prompt your agent:
 
