@@ -227,6 +227,7 @@ This plugin ships the following agent skills in [`skills/`](./skills):
 
 - **[alloydb-agent-mode-quickstart](./skills/alloydb-agent-mode-quickstart/SKILL.md)** - Provision an AlloyDB agent pool over Private Service Connect, then deploy a data agent or a multi-agent swarm on Vertex AI Agent Engine that queries the pool over MCP, and optionally publish it to Gemini Enterprise.
 - **[alloydb-ai-search](./skills/alloydb-ai-search/SKILL.md)** - Search AlloyDB tables by meaning (semantic search) or by meaning plus keywords (hybrid search with Reciprocal Rank Fusion), including choosing the embedding model and vector size.
+- **[alloydb-express](./skills/alloydb-express/SKILL.md)** - Provision a low-cost AlloyDB Express cluster and 1-vCPU zonal primary instance for prototypes, proofs of concept, and other non-production work, with scale-to-zero when idle.
 
 For example, prompt your agent:
 
