@@ -18,7 +18,8 @@ metadata:
 The templates are **illustrative**. Replace every placeholder with the user's
 actual names and values: `{table_name}`, `{id_column}`, `{text_column}`,
 `{embedding_column}` (a `vector` column), `{model_id}` (the embedding model),
-and `{query_text}` (the user's search phrase).
+`{query_text}` (the user's search phrase), and `{limit}` (requested row count,
+default 5).
 
 ## Workflow Checklist
 
@@ -35,14 +36,14 @@ and `{query_text}` (the user's search phrase).
 -   [ ] **4. Execute and Fix**: Run one query below. If it fails (for example, a
     wrong column name or a missing `::vector` cast), fix it and re-run.
 -   [ ] **5. Answer Briefly**: Report the top-ranked rows (id, text, score) in a
-    short table.
+    short table, plus the embedding model's retirement date if it has one.
 
 ## Embedding Models
 
 Model ID                          | Output dimensions | Notes
 --------------------------------- | ----------------- | -----
-`text-embedding-005`              | 768               | English and code; default for new tables.
-`text-multilingual-embedding-002` | 768               | Multilingual text.
+`text-embedding-005`              | 768               | English and code. Retires April 1, 2027.
+`text-multilingual-embedding-002` | 768               | Multilingual text. Retires April 1, 2027.
 `gemini-embedding-001`            | 3072              | Larger vectors; pgvector HNSW and IVFFlat indexes support at most 2,000 dimensions on `vector`.
 
 The query vector must come from the model that populated `{embedding_column}`;
@@ -63,7 +64,7 @@ SELECT
   {embedding_column} <=> embedding('{model_id}', '{query_text}')::vector AS cosine_distance
 FROM {table_name}
 ORDER BY cosine_distance ASC
-LIMIT 5;
+LIMIT {limit};
 ```
 
 **Key Rules:**
@@ -109,7 +110,7 @@ SELECT
 FROM vector_results v
 FULL OUTER JOIN fts_results f ON v.{id_column} = f.{id_column}
 ORDER BY rrf_score DESC
-LIMIT 5;
+LIMIT {limit};
 ```
 
 **Key Rules:**
