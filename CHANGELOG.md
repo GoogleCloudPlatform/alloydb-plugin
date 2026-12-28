@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/GoogleCloudPlatform/alloydb-plugin/compare/0.2.2...0.2.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **ci:** escape regex backslashes in renovate.json5 ([#200](https://github.com/GoogleCloudPlatform/alloydb-plugin/issues/200)) ([7e9f5a2](https://github.com/GoogleCloudPlatform/alloydb-plugin/commit/7e9f5a205983cf6d13efa82d56bc934d96cd82af))
+* **ci:** isolate GITHUB_TOKEN and use native EvalBench env expansion ([#202](https://github.com/GoogleCloudPlatform/alloydb-plugin/issues/202)) ([23ec2ba](https://github.com/GoogleCloudPlatform/alloydb-plugin/commit/23ec2baff05379afa220e337aa223b05d95bc779))
+
 ## [0.2.2](https://github.com/GoogleCloudPlatform/alloydb-plugin/compare/0.2.1...0.2.2) (2026-12-18)
 
 
